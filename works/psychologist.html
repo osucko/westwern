@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Психолог — концепт WestWern</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}html{color-scheme:dark}body{background:#1c1412;color:#f1e4d6;font:17px/1.55 Onest,sans-serif;overflow-x:clip}p{text-wrap:pretty}
+.top{min-height:max(500px,62vh);padding:34px 6vw;background:linear-gradient(90deg,#1c1412e0,#1c141266 60%,#1c141240),linear-gradient(transparent 66%,#1c1412 98%),#1c1412 url(https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=2000&q=75) center 42%/cover}
+h1{font:400 clamp(42px,5.4vw,76px)/1.05 Lora,serif}.top p{margin-top:16px;max-width:30ch;font-size:19px}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:40px 7vw;padding:34px 6vw 30px}h2{font:400 26px/1.2 Lora,serif;margin-bottom:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+#topics{display:flex;flex-wrap:wrap;gap:2px 26px}#topics button{padding:0;border-bottom:1px solid transparent;color:#c9b5a5}#topics button:hover{color:#fff}#topics [aria-pressed=true]{color:#f1e4d6;border-color:#d79a6c}
+#about{margin-top:16px;min-height:5em;max-width:52ch}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.r button{border:1px solid #f1e4d640;border-radius:8px;padding:0 17px}.r button:hover{border-color:#f1e4d6a0}.r [aria-pressed=true]{background:#f1e4d6;color:#1c1412;border-color:#f1e4d6}
+#go{background:#d79a6c;color:#21130b;font-weight:500;border-radius:8px;padding:0 24px;min-height:50px}#go:hover{background:#e6ad81}.go{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px}#msg{margin-top:14px}#msg:empty{display:none}
+footer{padding:0 6vw 26px;font-size:14px;color:#ab9789}:focus-visible{outline:2px solid #d79a6c;outline-offset:3px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.top{min-height:56vh;background-position:center,center,60% 78%}}
+</style></head><body><div class="top"><h1>Психолог</h1><p>Личные консультации для взрослых. В&nbsp;кабинете в&nbsp;Алматы и&nbsp;онлайн.</p></div>
+<main><section><h2>С чем приходят</h2><div id="topics"></div><p id="about" role="status"></p></section>
+<section><h2>Первая встреча</h2><div class="r" id="form" role="group" aria-label="Где встретимся"></div><div class="r" id="time" role="group" aria-label="Время"></div><div class="go"><button id="go">Записаться</button><span>50 минут, 15 000 ₸</span></div><p id="msg" role="status"></p></section></main>
+<footer>Концепт сайта</footer>
+<script>
+const $=i=>document.getElementById(i),v={topics:0,form:0,time:1},L={topics:['Тревога','Усталость от работы','Отношения','Потеря','Большие перемены'],form:['В кабинете','Онлайн'],time:['Вт, 11:00','Ср, 18:30','Пт, 16:00']};
+const A=['Мысли идут по кругу, трудно уснуть или расслабиться. На встрече разберём, что запускает тревогу именно у вас.','Отдых не помогает, а привычные дела даются через силу. Посмотрим, куда уходят силы и что можно изменить.','Ссоры повторяются или говорить стало не о чем. Можно прийти одному, без партнёра.','Здесь можно говорить о том, кого или чего не стало, в своём темпе. Торопить не будут.','Переезд, развод, новая работа, рождение ребёнка. Поговорим о том, что в этом сейчас труднее всего.'];
+function draw(){for(const k in L)$(k).innerHTML=L[k].map((t,i)=>`<button data-i="${i}" aria-pressed="${v[k]===i}">${t}</button>`).join('');$('about').textContent=A[v.topics]}
+for(const k in L)$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;v[k]=+b.dataset.i;draw();$(k).children[v[k]].focus();$('msg').textContent=''};
+$('go').onclick=()=>$('msg').textContent=`Вы выбрали: ${L.form[v.form].toLowerCase()}, ${L.time[v.time]}`;draw();
+</script></body></html>
